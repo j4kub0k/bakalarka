@@ -1,11 +1,11 @@
-%%% Šablona pro jednoduchý soubor formátu PDF/A, jako treba samostatný abstrakt práce.
+%%% Šablona pro samostatný abstrakt práce v angličtině
 
 % Meta-data o práci (je nutno upravit)
 \input metadata.tex
 
 % Vygenerujeme metadata ve formátu XMP pro použití balíčkem pdfx
 \let\OrigThesisTitleXMP=\ThesisTitleXMP
-\def\ThesisTitleXMP{\OrigThesisTitleXMP (abstrakt)}
+\def\ThesisTitleXMP{\OrigThesisTitleXMP\space (abstract)}
 \def\AbstractXMP{}
 \def\ThesisKeywordsXMP{}
 \input xmp.tex
@@ -14,7 +14,6 @@
 
 \usepackage[a4paper, hmargin=1in, vmargin=1in]{geometry}
 \usepackage[a-2u]{pdfx}
-\usepackage[czech]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -24,7 +23,7 @@
 \usepackage{amsfonts}
 \usepackage{fancyvrb}
 
-\pagestyle{empty}
+\pagenumbering{gobble}
 
 % Definice různých užitečných maker (viz popis uvnitř souboru)
 \input macros.tex
