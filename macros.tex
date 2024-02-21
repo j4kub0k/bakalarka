@@ -131,11 +131,7 @@
 %%% Zvýraznění údajů, které je potřeba doplnit: před odevzdáním práce odstraňte :)
 \newcommand{\xxx}[1]{\textcolor{red!}{#1}}
 
-%% SPECIMEN
 % Takto označená část slouží pro tvorbu vzorového PDF vystaveného na webu.
-% Během generování oficiální šablony skriptem ../mkdist se automaticky smaže,
-% stejně jako všechna volání maker \X a \XXX.
 \def\X#1{\textcolor{red}{[#1]}}
 \def\XXX#1{\par\smallskip\noindent \textcolor{red}{[#1]}}
 \def\XOverlap#1{\dimen0=\prevdepth\nointerlineskip{\vbox to 0pt{\XXX{#1}\vss}}\prevdepth=\dimen0}
-%% NEMICEPS
