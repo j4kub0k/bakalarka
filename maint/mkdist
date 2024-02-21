@@ -33,7 +33,7 @@ function specimen ()
 	(
 		cd out/$SPEC-$ver
 		sed -i "/\\def\\ThesisType/s/{.*}/{$ver}/" -i metadata.tex
-		if ! make >make.log 2>&1 ; then
+		if ! make >make.log 2>&1 thesis.pdf ; then
 			echo >2 "make failed, see $SPEC-$ver/make.log for details"
 			exit 1
 		fi
