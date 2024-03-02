@@ -37,42 +37,74 @@
 %% Přepneme na českou sazbu a fonty Latin Modern
 \usepackage[czech]{babel}
 \usepackage{lmodern}
+
+% Pokud nepouživáme LuaTeX, je potřeba ještě nastavit kódování znaků
+\usepackage{iftex}
+\ifpdftex
+\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{textcomp}
-
-%% Použité kódování znaků: obvykle latin2, cp1250 nebo utf8:
-\usepackage[utf8]{inputenc}
+\fi
 
 %%% Další užitečné balíčky (jsou součástí běžných distribucí LaTeXu)
 \usepackage{amsmath}        % rozšíření pro sazbu matematiky
 \usepackage{amsfonts}       % matematické fonty
 \usepackage{amsthm}         % sazba vět, definic apod.
-\usepackage{bbding}         % balíček s nejrůznějšími symboly
-			    % (čtverečky, hvězdičky, tužtičky, nůžtičky, ...)
 \usepackage{bm}             % tučné symboly (příkaz \bm)
+\usepackage{booktabs}       % lepší vodorovné linky v tabulkách
+\usepackage{caption}        % umožní definovat vlastní popisky plovoucích objektů
+\usepackage{csquotes}       % uvozovky závislé na jazyku
+\usepackage{dcolumn}        % vylepšené zarovnání sloupců tabulek
+\usepackage{floatrow}       % umožní definovat vlastní typy plovoucích objektů
 \usepackage{graphicx}       % vkládání obrázků
-\usepackage{fancyvrb}       % vylepšené prostředí pro strojové písmo
+\usepackage{icomma}         % inteligetní čárka v matematickém módu
 \usepackage{indentfirst}    % zavede odsazení 1. odstavce kapitoly
-\usepackage{natbib}         % zajištuje možnost odkazovat na literaturu
-			    % stylem AUTOR (ROK), resp. AUTOR [ČÍSLO]
+\usepackage[nopatch=item]{microtype}  % mikrotypografická rozšíření
+\usepackage{paralist}       % lepší enumerate a itemize
 \usepackage[nottoc]{tocbibind} % zajistí přidání seznamu literatury,
                             % obrázků a tabulek do obsahu
-\usepackage{icomma}         % inteligetní čárka v matematickém módu
-\usepackage{dcolumn}        % lepší zarovnání sloupců v tabulkách
-\usepackage{booktabs}       % lepší vodorovné linky v tabulkách
-\usepackage{paralist}       % lepší enumerate a itemize
 \usepackage{xcolor}         % barevná sazba
 
-%% Balíček hyperref, kterým jdou vyrábět klikací odkazy v PDF,
-%% ale hlavně ho používáme k uložení metadat do PDF (včetně obsahu).
-%% Většinu nastavítek přednastaví balíček pdfx.
+% Balíček hyperref, kterým jdou vyrábět klikací odkazy v PDF,
+% ale hlavně ho používáme k uložení metadat do PDF (včetně obsahu).
+% Většinu nastavítek přednastaví balíček pdfx.
 \hypersetup{unicode}
 \hypersetup{breaklinks=true}
 
-% Definice různých užitečných maker (viz popis uvnitř souboru)
-\include{macros}
+% Balíčky pro sazbu informatických prací
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{fancyvrb}       % vylepšené prostředí verbatim
+\usepackage{listings}       % zvýrazňování syntaxe zdrojových textů
 
-%% Titulní strana a různé povinné informační strany
+% Formátování bibliografie (odkazů na literaturu)
+% Detailní nastavení můžete upravit v souboru macros.tex.
+%
+% POZOR: Zvyklosti různých oborů a kateder se liší. Konzultujte se svým
+% vedoucím, jaký formát citací je pro vaši práci vhodný!
+%
+% Základní formát podle normy ISO 690 s číslovanými odkazy
+\usepackage[natbib,style=iso-numeric,sorting=none]{biblatex}
+% ISO 690 s alfanumerickými odkazy (zkratky jmen autorů)
+%\usepackage[natbib,style=iso-alphabetic]{biblatex}
+% ISO 690 s citacemi tvaru Autor (rok)
+%\usepackage[natbib,style=iso-authoryear]{biblatex}
+%
+% V některých oborech je běžnější obyčejný formát s číslovanými odkazy
+% (sorting=none říká, že se bibliografie má řadit podle pořadí citací):
+%\usepackage[natbib,style=numeric,sorting=none]{biblatex}
+% Číslované odkazy, navíc se [1,2,3,4,5] komprimuje na [1-5]
+%\usepackage[natbib,style=numeric-comp,sorting=none]{biblatex}
+% Obyčejný formát s alfanumerickými odkazy:
+%\usepackage[natbib,style=alphabetic]{biblatex}
+
+% Z tohoto souboru se načítají položky bibliografie
+\addbibresource{literatura.bib}
+
+% Definice různých užitečných maker (viz popis uvnitř souboru)
+\input macros.tex
+
+%%% Titulní strana a různé povinné informační strany
 \begin{document}
 \include{title}
 

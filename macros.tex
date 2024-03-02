@@ -79,8 +79,6 @@
 \newtheorem{veta}{Věta}
 \newtheorem{lemma}[veta]{Lemma}
 \newtheorem{tvrz}[veta]{Tvrzení}
-
-\theoremstyle{plain}
 \newtheorem{definice}{Definice}
 
 \theoremstyle{remark}
@@ -88,20 +86,42 @@
 \newtheorem*{pozn}{Poznámka}
 \newtheorem*{prikl}{Příklad}
 
-%%% Prostředí pro důkazy
+% Alias pro prostředí proof s českým názvem
+\newenvironment{dukaz}{\begin{proof}}{\end{proof}}
 
-\newenvironment{dukaz}{
-  \par\medskip\noindent
-  \textit{Důkaz}.
-}{
-\newline
-\rightline{$\qedsymbol$}
-}
+%%% Styl popisek obrázků
+
+\ifcsname DeclareCaptionStyle\endcsname
+\DeclareCaptionStyle{thesis}{style=base,font=small,labelfont=bf,labelsep=quad}
+\captionsetup{style=thesis}
+\captionsetup[algorithm]{style=thesis,singlelinecheck=off}
+\captionsetup[listing]{style=thesis,singlelinecheck=off}
+\fi
 
 %%% Prostředí pro sazbu kódu, případně vstupu/výstupu počítačových
-%%% programů. (Vyžaduje balíček fancyvrb -- fancy verbatim.)
+%%% programů.
 
 \DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small, frame=single}
+
+% Nastavení pro lstlisting -- výpisy programů se zvýrazňováním syntaxe
+\ifcsname lstset\endcsname
+\lstset{
+  language=C++,
+  tabsize=2,
+  showstringspaces=false,
+  basicstyle=\footnotesize\tt\color{black!75},
+  identifierstyle=\bfseries\color{black},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red!50!black},
+  keywordstyle=\color{blue!75!black}}
+\fi
+
+% Plovoucí výpisy kódu, používá se stejně jako figure
+\ifcsname DeclareNewFloatType\endcsname
+\DeclareNewFloatType{listing}{}
+\floatsetup[listing]{style=ruled}
+\floatname{listing}{Výpis kódu}
+\fi
 
 %%% Prostor reálných, resp. přirozených čísel
 \newcommand{\R}{\mathbb{R}}
@@ -116,6 +136,9 @@
 %%% Příkaz pro transpozici vektoru/matice
 \newcommand{\T}[1]{#1^\top}
 
+%%% Asymptotické "O"
+\def\O{\mathcal{O}}
+
 %%% Vychytávky pro matematiku
 \newcommand{\goto}{\rightarrow}
 \newcommand{\gotop}{\stackrel{P}{\longrightarrow}}
@@ -128,7 +151,6 @@
 \newcommand{\pulrad}[1]{\raisebox{1.5ex}[0pt]{#1}}
 \newcommand{\mc}[1]{\multicolumn{1}{c}{#1}}
 
-%%% Zvýraznění údajů, které je potřeba doplnit: před odevzdáním práce odstraňte :)
 % Specimen: Nezvýrazňujeme
 \newcommand{\xxx}[1]{#1}
 
@@ -136,3 +158,36 @@
 \def\X#1{\textcolor{red}{[#1]}}
 \def\XXX#1{\par\smallskip\noindent \textcolor{red}{[#1]}}
 \def\XOverlap#1{\dimen0=\prevdepth\nointerlineskip{\vbox to 0pt{\XXX{#1}\vss}}\prevdepth=\dimen0}
+
+%%% Detailní nastavení bibliografie
+
+\ifx\citet\undefined\else
+
+% Maximální počet autorů, které uvádíme u jednoho díla (více se uvede pomocí "et al.")
+%\ExecuteBibliographyOptions{maxnames=2}
+% Totéž nastavavení specificky pro citace pomocí \citet{...}
+\ExecuteBibliographyOptions{maxcitenames=2}
+% Totéž nastavavení specificky pro seznam literatury
+%\ExecuteBibliographyOptions{maxbibnames=2}
+
+% Zkracování křestních jmen autorů: "E. A. Poe" místo "Edgar Allan Poe"
+%\ExecuteBibliographyOptions{giveninits}
+% Totéž bez teček ("EA Poe")
+%\ExecuteBibliographyOptions{terseinits}
+
+% Pokud máte problémy s lámáním dlouhých položek bibliografie na řádky,
+% zkuste tento režim:
+\ExecuteBibliographyOptions{block=ragged}
+
+% Ve stylech, které se neřídí podle ISO 690, můžeme také prohodit jméno a příjmení:
+%\DeclareNameAlias{default}{family-given}
+
+% Ve stylech podle ISO 690 vypadá lépe sázet příjmení kapitálkami:
+\let\familynameformat=\textsc
+
+% Více jmen autorů chceme v citacích oddělovat čárkami
+% (zatímco v bibliografii norma předepisuje středníky)
+\DeclareDelimFormat[textcite]{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat[textcite]{finalnamedelim}{\space a~}
+
+\fi
