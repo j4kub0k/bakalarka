@@ -31,6 +31,17 @@
 % \setlength\headheight{0mm}
 % \let\openright=\cleardoublepage
 
+%% Pokud práci odevzdáváme pouze elektronicky, vypadají lépe symetrické okraje
+% \documentclass[12pt,a4paper]{report}
+% \setlength\textwidth{145mm}
+% \setlength\textheight{247mm}
+% \setlength\oddsidemargin{10mm}
+% \setlength\evensidemargin{10mm}
+% \setlength\topmargin{0mm}
+% \setlength\headsep{0mm}
+% \setlength\headheight{0mm}
+% \let\openright=\clearpage
+
 %% Vytváříme PDF/A-2u
 \usepackage[a-2u]{pdfx}
 
@@ -72,10 +83,14 @@
 \hypersetup{breaklinks=true}
 
 % Balíčky pro sazbu informatických prací
-\usepackage{algpseudocode}
-\usepackage{algorithm}
+\usepackage{algpseudocode}  % součást balíčku algorithmicx
+\usepackage[Algoritmus]{algorithm}
 \usepackage{fancyvrb}       % vylepšené prostředí verbatim
 \usepackage{listings}       % zvýrazňování syntaxe zdrojových textů
+
+% Cleveref může zjednodušit odkazování, ale jeho užitečnost pro češtinu
+% je minimalní, protože nezvládá skloňování.
+% \usepackage{cleveref}
 
 % Formátování bibliografie (odkazů na literaturu)
 % Detailní nastavení můžete upravit v souboru macros.tex.
@@ -162,5 +177,4 @@
 
 \section{První příloha}
 
-\openright
 \end{document}

@@ -40,6 +40,7 @@ Píše se česky i u~prácí ve slovenštině.}
 \end{center}
 
 \newpage\openright
+\setcounter{page}{1}
 
 \fi
 
@@ -92,8 +93,6 @@ Praha \YearSubmitted
 
 \openright
 \hypersetup{pageanchor=true}
-\pagestyle{plain}
-\pagenumbering{roman}
 \vglue 0pt plus 1fill
 
 \XXX{U~prací ve slovenštině je toto prohlášení česky.}
@@ -132,7 +131,7 @@ V \hbox to 6em{\dotfill} dne \hbox to 6em{\dotfill}
 \openright
 {\InfoPageFont
 
-\vbox to 0.5\vsize{
+\vtop to 0.5\vsize{
 \setlength\parindent{0mm}
 \setlength\parskip{5mm}
 
@@ -156,7 +155,10 @@ Klíčová slova:
 
 \XXX{U~prací ve slovenštině je tato tabulka česky.}
 
-\vss}\nobreak\vbox to 0.49\vsize{
+\vfil
+}
+
+\vtop to 0.49\vsize{
 \setlength\parindent{0mm}
 \setlength\parskip{5mm}
 
@@ -178,15 +180,11 @@ Abstract:
 Keywords:
 {\def\sep{\unskip, }\ThesisKeywordsEN}
 
-\vss}
+\vfil
+}
 
 }
 
 \newpage
 
-%%% Další stránky budeme číslovat
-
-\openright
-\pagestyle{plain}
-\pagenumbering{arabic}
-\setcounter{page}{1}
+%%% Další stránky budeme číslovat, což LaTeX zařídí sám na začátku kapitoly

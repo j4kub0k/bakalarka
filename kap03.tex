@@ -84,7 +84,7 @@ k~podrobnějšímu vysvětlení významu  některých sloupců nebo hodnot.
 
 \section{Obrázky}
 
-Několik rad týkajících se obrázků a grafů.
+Dodejme ještě několik rad týkajících se obrázků a grafů.
 
 \begin{itemize}
 \item Graf by měl být vytvořen ve velikosti, v~níž bude použit
@@ -115,10 +115,52 @@ Několik rad týkajících se obrázků a grafů.
 \section{Programy}
 
 Algoritmy, výpisy programů a popis interakce s~programy je vhodné
-odlišit od ostatního textu. Jednou z~možností je použití {\LaTeX}o\-vé\-ho balíčku
+odlišit od ostatního textu. Pro programy se hodí prostředí \texttt{lstlisting}
+z~\LaTeX{}ového balíčku \texttt{listings}, které umí i syntakticky zvýrazňovat
+běžné programovací jazyky. Většinou ho chceme obalit prostředím \texttt{listing},
+čímž z~něj uděláme plovoucí objekt s~popiskem (viz Program~\ref{helloworld}).
+
+Pro algoritmy zapsané v~pseudokódu můžeme použít prostředí \texttt{algorithmic}
+z~balíčku \texttt{algpseudocode}. Plovoucí objekt z~něj uděláme obalením prostředím
+\texttt{algorithm}. Příklad najdete v~Algoritmu~\ref{isprime}.
+
+\begin{listing}
+\begin{lstlisting}
+#include <stdio.h>
+
+int main(void)
+{
+	printf("Hello, world!\n");
+	return 0;
+}
+\end{lstlisting}
+\caption{Můj první program}
+\label{helloworld}
+\end{listing}
+
+\begin{algorithm}
+\begin{algorithmic}[1]  % [1] způsobí, že číslujeme kroky algoritmu
+\Function{IsPrime}{$x$}
+	\State $r \gets \mbox{rovnoměrně náhodné celé číslo mezi 2 a~$x-1$}$
+	\State $z \gets x \bmod r$
+	\If{$z>0$}
+		\State Vrátíme \textsc{ne} \Comment{Našli jsme dělitele}
+	\Else
+		\State Vrátíme \textsc{ano} \Comment{Možná se mýlíme}
+	\EndIf
+\EndFunction
+\end{algorithmic}
+\caption{Primitivní pravděpodobnostní test prvočíselnosti. Pokud odpoví \textsc{ne},
+	číslo~$x$ určitě není prvočíslem. Pokud odpoví \textsc{ano}, nejspíš se mýlí.}
+\label{isprime}
+\end{algorithm}
+
+Další možností je použití {\LaTeX}o\-vé\-ho balíčku
 \texttt{fancyvrb} (fancy verbatim), pomocí něhož je v~souboru \texttt{makra.tex}
 nadefinováno prostředí \texttt{code}. Pomocí něho lze vytvořit
 např. následující ukázky.
+
+V~základním nastavení dostaneme:
 
 \begin{code}
 > mean(x)
@@ -127,7 +169,7 @@ např. následující ukázky.
 [1] 158.90
 \end{code}
 %$
-Menší písmo:
+Můžeme si říci o~menší písmo:
 \begin{code}[fontsize=\footnotesize]
 > mean(x)
 [1] 158.90
@@ -135,7 +177,7 @@ Menší písmo:
 [1] 158.90
 \end{code}
 %$
-Bez rámečku:
+Nebo vypnout rámeček:
 \begin{code}[frame=none]
 > mean(x)
 [1] 158.90
@@ -143,7 +185,7 @@ Bez rámečku:
 [1] 158.90
 \end{code}
 %$
-Užší rámeček:
+Případně si říci o~užší rámeček:
 \begin{code}[xrightmargin=20em]
 > mean(x)
 [1] 158.90
@@ -151,16 +193,6 @@ Užší rámeček:
 [1] 158.90
 \end{code}
 %$
-
-\begin{listing}
-\begin{lstlisting}
-int main(void)
-{
-	return 0;
-}
-\end{lstlisting}
-\caption{Něco}
-\end{listing}
 
 \begin{figure}[p]\centering
 \includegraphics[width=140mm, height=140mm]{img/ukazka-obr01}

@@ -16,9 +16,7 @@ první číslovaná strana bývá obvykle ta s~obsahem.
 
 Písmo se doporučuje dvanáctibodové ($12\,\rm pt$) se standardní vzdáleností mezi řádky
 (pokud píšete ve Wordu nebo podobném programu, odpovídá tomu řádkování $1,5$; v~\TeX{}u
-není potřeba nic přepínat). Pro běžný text používejte vzpřímené patkové písmo.
-Text matematických vět se obvykle tiskne pro zdůraznění skloněným (slanted) písmem,
-není-li k~dispozici, může být zastoupeno kurzívou.
+není potřeba nic přepínat).
 
 Primárně je doporučován jednostranný tisk (příliš tenkou práci lze obtížně svázat).
 Delší práce je lepší tisknout oboustranně a přizpůsobit tomu velikosti okrajů:
@@ -34,14 +32,24 @@ citovat.
 
 \section{Jednoduché příklady}
 
+K~různým účelům se hodí různé typy písma.
+Pro běžný text používáme vzpřímené patkové písmo.
+Chceme-li nějaký pojem zvýraznit (třeba v~okamžiku definice), používáme obvykle
+\textit{kurzívu} nebo \textbf{tučné písmo.}
+Text matematických vět se obvykle tiskne pro zdůraznění \textsl{skloněným (slanted)} písmem;
+není-li k~dispozici, může být zastoupeno \textit{kurzívou.}
+Text, který je chápan doslova (například ukázky programů) píšeme \texttt{psacím strojem}.
+Důležité je být ve volbě písma konzistentní napříč celou prací.
+
 Čísla v~českém textu obvykle sázíme v~matematickém režimu s~desetinnou čárkou:
 %%% Bez \usepackage{icomma}:
 % $\pi \doteq 3{,}141\,592\,653\,589$.
 %%% S \usepackage{icomma}:
 $\pi \doteq 3,141\,592\,653\,589$.
-V~matematických textech se považuje za přípustné používat desetinnou tečku
-(pro lepší odlišení od čárky v~roli oddělovače). Numerické výsledky se uvádějí
-s~přiměřeným počtem desetinných míst.
+V~matematických textech je často lepší používat desetinnou tečku
+(pro lepší odlišení od čárky v~roli oddělovače).
+Nestřídejte však obojí.
+Numerické výsledky se uvádějí s~přiměřeným počtem desetinných míst.
 
 Mezi číslo a jednotku patří úzká mezera: šířka stránky A4 činí $210\,\rm mm$, což si
 pamatuje pouze $5\,\%$ autorů. Pokud ale údaj slouží jako přívlastek, mezeru vynecháváme:
@@ -210,7 +218,7 @@ sazbu definice s~titulkem.
   $(\Omega,\,\mathcal{A},\,\pr)$ do $(\R_n,\,\mathcal{B}_n)$.
 \end{veta}
 
-\begin{lemma}[\citealp{Andel07}, str. 29]\label{veta01:2}
+\begin{lemma}[\citet{Andel07}, str. 29]\label{veta01:2}
   Náhodný vektor $\bm X$ je měřitelné zobrazení prostoru
   $(\Omega,\,\mathcal{A},\,\pr)$ do $(\R_n,\,\mathcal{B}_n)$.
 \end{lemma}
