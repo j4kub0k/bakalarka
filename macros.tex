@@ -157,7 +157,7 @@
 % Takto označená část slouží pro tvorbu vzorového PDF vystaveného na webu.
 \def\X#1{\textcolor{red}{[#1]}}
 \def\XXX#1{\par\smallskip\noindent \textcolor{red}{[#1]}}
-\def\XOverlap#1{\dimen0=\prevdepth\nointerlineskip{\vbox to 0pt{\XXX{#1}\vss}}\prevdepth=\dimen0}
+\def\XOverlap#1#2{\dimen0=\prevdepth{\nointerlineskip\parskip=0pt\vbox to 0pt{\null\vskip #1\noindent\textcolor{red}{[#2]}\vss}}\prevdepth=\dimen0}
 
 %%% Detailní nastavení bibliografie
 
