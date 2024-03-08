@@ -76,6 +76,10 @@ Píše se česky i u~prácí ve slovenštině.}
 {
 \centerline{\vbox{\halign{\hbox to 0.45\hsize{\hfil #}&\hskip 0.5em\parbox[t]{0.45\hsize}{\raggedright #}\cr
 Vedoucí \ThesisTypeGenitive{} práce:&\Supervisor \cr
+\ifx\ThesisType\TypeRig\else
+\noalign{\vspace{2mm}}
+Studijní program:&\StudyProgramme \cr
+\fi
 }}}}
 
 \vfill
