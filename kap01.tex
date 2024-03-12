@@ -82,9 +82,14 @@ Zlomky uvnitř odstavce (třeba $\frac{5}{7}$ nebo $\frac{x+y}{2}$) mohou
 být příliš stísněné, takže je lepší sázet jednoduché zlomky s~lomítkem:
 $5/7$, $(x+y)/2$.
 
+Není předepsáno, jakým písmem označovat jednotlivé druhy matematických objektů
+(matice, vektory, atd.), ale značení pro tentýž druh objektu musí být v~celé
+práci používáno stejně. Podobně používáte-li více různých typů závorek, je třeba
+dělat to v~celé práci konzistentně.
+
 Nechť
 \[   % LaTeXová náhrada klasického TeXového $$
-\mathbb{X} = \begin{pmatrix}
+\mathbf{X} = \begin{pmatrix}
       \T{\bm x_1} \\
       \vdots \\
       \T{\bm x_n}
@@ -92,16 +97,18 @@ Nechť
 \]
 Povšimněme si tečky za~maticí. Byť je matematický text vysázen
 ve~specifickém prostředí, stále je gramaticky součástí věty a~tudíž je
-zapotřebí neopomenout patřičná interpunkční znaménka. Výrazy, na které
-chceme později odkazovat, je vhodné očíslovat:
+zapotřebí neopomenout patřičná interpunkční znaménka. Obecně nechceme
+sázet vzorce jeden za druhým a raději je propojíme textem.
+
+Výrazy, na které chceme později odkazovat, je vhodné očíslovat:
 \begin{equation}\label{eq01:Xmat}
-\mathbb{X} = \begin{pmatrix}
+\mathbf{X} = \begin{pmatrix}
       \T{\bm x_1} \\
       \vdots \\
       \T{\bm x_n}
       \end{pmatrix}.
 \end{equation}
-Výraz \eqref{eq01:Xmat} definuje matici $\mathbb{X}$. Pro lepší čitelnost
+Výraz \eqref{eq01:Xmat} definuje matici $\mathbf{X}$. Pro lepší čitelnost
 a~přehlednost textu je vhodné číslovat pouze ty výrazy, na které se
 autor někde v~další části textu odkazuje. To jest, nečíslujte
 automaticky všechny výrazy vysázené některým z~matematických
@@ -127,14 +134,14 @@ F(t) &= \pr(T \leq t)
 
 Dva centrované nečíslované vzorce:
 \begin{gather*}
-\bm Y = \mathbb{X}\bm\beta + \bm\varepsilon, \\[1ex]
-\mathbb{X} = \begin{pmatrix} 1 & \T{\bm x_1} \\ \vdots & \vdots \\ 1 &
+\bm Y = \mathbf{X}\bm\beta + \bm\varepsilon, \\[1ex]
+\mathbf{X} = \begin{pmatrix} 1 & \T{\bm x_1} \\ \vdots & \vdots \\ 1 &
   \T{\bm x_n} \end{pmatrix}.
 \end{gather*}
 Dva centrované číslované vzorce:
 \begin{gather}
-\bm Y = \mathbb{X}\bm\beta + \bm\varepsilon, \label{eq02:Y}\\[1ex]
-\mathbb{X} = \begin{pmatrix} 1 & \T{\bm x_1} \label{eq03:X}\\ \vdots & \vdots \\ 1 &
+\bm Y = \mathbf{X}\bm\beta + \bm\varepsilon, \label{eq02:Y}\\[1ex]
+\mathbf{X} = \begin{pmatrix} 1 & \T{\bm x_1} \label{eq03:X}\\ \vdots & \vdots \\ 1 &
   \T{\bm x_n} \end{pmatrix}.
 \end{gather}
 
@@ -156,7 +163,8 @@ x& = y_1-y_2+y_3-y_5+y_8-\dots = && \text{z \eqref{eq02:Y}} \nonumber\\
 \end{align}
 
 
-Dva zarovnané vzorce nečíslované:
+Dva zarovnané vzorce nečíslované (povšimněte si větších závorek, aby se do nich
+vešel vyšší vzorec):
 \begin{align*}
 L(\bm\theta) &= \prod_{i=1}^n f_i(y_i;\,\bm\theta), \\
 \ell(\bm\theta) &= \log\bigl\{L(\bm\theta)\bigr\} =
