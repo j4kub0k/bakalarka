@@ -10,7 +10,7 @@ Povinné náležitosti úpravy závěrečných prací jsou dány opatřeními d�
 a [27/2023](https://www.mff.cuni.cz/cs/vnitrni-zalezitosti/predpisy/opatreni-dekana/opatreni-dekana-c-27-2023)
 a opatřením rektora č. [72/2017](https://cuni.cz/UK-8701.html).
 Mimo to existují ještě další doporučení -- ta najdete v
-[ukázkové úpravě](https://kam.mff.cuni.cz/thesis-templates/).
+[ukázkové úpravě](https://www.mff.cuni.cz/cs/studenti/sablony-studentskych-praci).
 Tento formát pro LaTeX se jimi řídí a snaží se důležité věci připomínat
 komentáři. Přesto si raději celá pravidla přečtěte.
 
