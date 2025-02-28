@@ -40,7 +40,7 @@ program `biber` pro zpracování bibliografie a pokud možno také `latexmk`;
 obojí je součástí TeXlive.
 
 Práci doporučujeme překládat pomocí `latexmk`, na UNIXových systémech stačí
-pomocí `make` spustit přiložený `Makefile`. Pokud vaše instalace TeXu naobsahuje
+pomocí `make` spustit přiložený `Makefile`. Pokud vaše instalace TeXu neobsahuje
 LuaTeX, zařiďte se podle komentáře v souboru `.latexmkrc`.
 
 Elektronická podoba práce, kterou odevzdáváte do SISu, musí být povinně
